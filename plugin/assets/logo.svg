@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <!-- Square card with ~11% outer margin so it reads crisply on both light and dark themes -->
+  <rect x="28" y="38" width="200" height="156" rx="18" fill="#FAFBFB" stroke="#28668F" stroke-width="8"/>
+  <!-- Top editorial accent bar -->
+  <rect x="52" y="64" width="52" height="8" rx="4" fill="#B43C35"/>
+  <circle cx="118" cy="68" r="4" fill="#9AA4A9"/>
+  <circle cx="132" cy="68" r="4" fill="#9AA4A9"/>
+  <!-- Headline & split layout blocks -->
+  <rect x="52" y="86" width="144" height="14" rx="4" fill="#202528"/>
+  <!-- Left formula/chart card -->
+  <rect x="52" y="114" width="84" height="56" rx="8" fill="#EEF4F8" stroke="#28668F" stroke-width="4"/>
+  <!-- Sigma math glyph inside card -->
+  <path d="M98 127H74L87 142L74 157H98" stroke="#B43C35" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right KPI / bullets -->
+  <rect x="148" y="116" width="56" height="10" rx="4" fill="#202528"/>
+  <rect x="148" y="136" width="46" height="9" rx="4" fill="#687278"/>
+  <rect x="148" y="155" width="52" height="9" rx="4" fill="#247361"/>
+  <!-- Bottom presenter badge / stand -->
+  <path d="M104 194L92 218M152 194L164 218M82 218H174" stroke="#B43C35" stroke-width="9" stroke-linecap="round"/>
+</svg>

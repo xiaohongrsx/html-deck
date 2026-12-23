@@ -73,7 +73,7 @@ export const logic = [
   {range: "1–2", gained: "说清要回答什么", open: "别人做到哪一步"},
 ];
 
-export const slides = ({code, image}) => [
+export const slides = ({code, image, math}) => [
   {
     id: "cover",              // 锚点 #slide-cover，别用页码
     short: "封面",             // 底栏和讲者视图里的短标题
@@ -96,21 +96,39 @@ export const slides = ({code, image}) => [
 
 `slides` 也可以直接写成数组（`export const slides = [...]`），需要图片内联时才用函数形式。
 
-两个助手：
+三个助手：
 
 ```js
-code(`const a = 1;  // 自动上色`)        // 或 code(["第一行", "第二行"])
-image("loss.png")                        // 读 images/loss.png → data:image/png;base64,…
+code(`const a = 1;  // 自动上色`)                      // 或 code(["第一行", "第二行"])
+image("loss.png")                                      // 读 images/loss.png → data:image/png;base64,…
+math`\nabla_\theta J(\theta)`                          // 行内公式（标签模板免写双反斜杠）
+math.block`\mathcal{L}(\theta) = \mathbb{E}[r_t]`      // 块级公式（带左边框底色；无底色居中用 math.clean`…`）
 ```
 
-> `content.mjs` 里写 HTML 用的是模板字符串，正文里如果要用反引号或 `${`，记得转义（`\``、`\${`）。
+> 公式在构建期由内置 KaTeX 渲染并按需把 WOFF2 字体内联进 HTML；没用公式的 deck 不会多打进一字节字体。`content.mjs` 里写 HTML 用的是模板字符串，正文里如果要用反引号或 `${`，记得转义（`\``、`\${`）。
 
 ### 现成组件
 
-`.lead` `.bullets` `.cards.c2/.c3` `.table` `.split` `.stack` `.code` `.callout` `.kpis` `.steps`
+`.lead` `.bullets` `.cards.c2/.c3` `.table` `.split` `.stack` `.code` `.equation`（`math.block` / `math.clean`）`.callout` `.kpis` `.steps`
 `.figure`（配 `zoomable` 可点开放大）`.windows`+`.win`+`.wire`（双窗口示意）`.fit-window` `.sheets` `.tag` `.chip`
 
 配色改 `theme.css` 顶部的变量即可。
+
+## Swiss-Engineering 学术视觉主题
+
+除了默认样式，仓库内置了面向课堂投影与学术答辩的 Swiss-Engineering 主题预设 [`templates/swiss-theme.css`](templates/swiss-theme.css)：三级冷灰表面高度（`#F6F7F9` / `#FFFFFF` / `#FAFBFD`）、七组语义色阶、投影可读性字号下限、图纸画布 `.viz-stage`、实验配置条 `.exp-cfg-bar`、底边微条表格 `.swiss-table .score-bar`、紫色核验卡 `.panel-defer` 与极简收尾 `.closing-stage`。
+
+一行命令套用到任意 deck：
+
+```bash
+cp templates/swiss-theme.css 你的汇报目录/theme.css
+```
+
+Windows（PowerShell）：
+
+```powershell
+Copy-Item .\templates\swiss-theme.css .\你的汇报目录\theme.css
+```
 
 ## 讲稿
 
@@ -155,6 +173,29 @@ html-deck check --pdf        # 打印 PDF 数页数
 
 浏览器第一次会问是否允许弹窗，允许即可。
 
+## Antigravity 插件（v0.3.0）
+
+[`plugin/`](plugin/) 目录内置了完整可移植的 Antigravity 插件（含 `SKILL.md` 制作与验收指南、`deck-author` 排版自检子智能体、`swiss-theme.css` 预设与编辑工艺避坑手册）。换一台电脑 30 秒即可一键配置完毕：
+
+```bash
+git clone https://github.com/xiaohongrsx/html-deck.git
+cd html-deck
+```
+
+Windows（PowerShell）：
+
+```powershell
+.\install-plugin.ps1
+```
+
+macOS / Linux：
+
+```bash
+bash ./install-plugin.sh
+```
+
+安装脚本会检查 Node ≥ 22、把 `plugin/` 复制到 `~/.gemini/config/plugins/html-deck/`，并尝试在仓库根目录执行 `npm link` 注册全局 `html-deck` 命令（如跳过或失败可手动执行 `npm link`）。完成后重启 Antigravity，在 Plugins Manager 中启用 `html-deck` 即可使用。
+
 ## 当成库用
 
 ```js
@@ -181,9 +222,9 @@ npm run demo:check    # 版心 + 讲者视图自检
 
 | 东西 | 大小 |
 | --- | --- |
-| 仓库本身（工具 + 模板 + 示例 + 文档） | **不到 100 KB**，没有 `node_modules` |
+| 运行时包体（工具 + 模板 + 内置 KaTeX 与 20 个 WOFF2 字体） | **约 700 KB**，没有 `node_modules` |
 | 一次 `check` / `export` 的临时浏览器配置 | 运行中约 7 MB，跑完立刻删 |
-| 产物 `index.html` | 几十 KB；图片全部内联后会到几 MB |
+| 产物 `index.html` | 无公式几十 KB；含公式约 500 KB（按需内联 WOFF2）；带大图会到几 MB |
 | 导出 PNG | 每页 1–3 MB |
 
 `check` 和 `export` **不下载也不复制 Chrome**：直接用你机器上已经装好的浏览器，只是给它一个空的临时配置目录。
@@ -201,18 +242,21 @@ cli.mjs            命令入口
 index.mjs          库入口
 src/build.mjs      读内容 → 校验 → 内联 → 单文件
 src/build-lib.mjs  转义 + 零依赖语法高亮
+src/math.mjs       构建期离线 KaTeX 渲染与字体按需内联
+src/vendor/katex/  内置 KaTeX 运行时与 20 个 WOFF2 数学字体
 src/player.js      运行时：缩放 / 翻页 / 讲者视图 / 计时 / 目录 / 放大 / 黑屏
 src/deck.css       版式组件 + body.presenter + @media print
 src/check.mjs      版心 / 同步 / PDF 自检
 src/export.mjs     PDF 与 PNG 导出
 src/chrome.mjs     无头浏览器与 CDP 客户端（零依赖）
 src/scaffold.mjs   脚手架
-templates/         new 用的模板
+templates/         new 用的模板 + swiss-theme.css 学术视觉主题
+plugin/            Antigravity 插件（v0.3.0，配 install-plugin.ps1 / .sh）
 examples/demo/     7 页示例（含产物）
-docs/              设计说明与截图
+docs/              设计说明、截图与 GitHub Pages 首页
 ```
 
-没有 npm 依赖：构建是字符串拼接，自检走 Chrome DevTools Protocol。
+没有 npm 依赖：构建是字符串拼接，公式用内置 KaTeX 离线渲染，自检走 Chrome DevTools Protocol。
 
 ## 坑
 

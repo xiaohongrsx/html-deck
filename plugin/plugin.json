@@ -1,0 +1,18 @@
+{
+  "name": "html-deck",
+  "displayName": "HTML Deck · 学术演示引擎",
+  "description": "基于 html-deck 的单文件离线 HTML 幻灯片与口播讲稿插件：内置 Swiss-Engineering 学术视觉预设与教室投影字号体系、场景化冷受众叙事指南、第一人称双窗口同步提词视图（按 N）、构建期离线 KaTeX 数学公式，以及无头浏览器版心与 PDF 打印双重自检。",
+  "logo": "assets/logo.svg",
+  "version": "0.3.0",
+  "author": "xiaohongrsx",
+  "homepage": "https://xiaohongrsx.github.io/html-deck/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaohongrsx/html-deck.git"
+  },
+  "suggestedPrompts": [
+    "把当前目录下的研究报告和实验结果整理成一份 10 分钟课堂展示 PPT（套用 Swiss-Engineering 主题、配第一人称提词稿与离线公式）",
+    "把当前实验日志整理成一份 15 分钟组会进度复盘 PPT（结论先行，附实验配置条与逐页口播讲稿）",
+    "清理旧截图并对当前 HTML Deck 运行完整版心、讲者视图与 PDF 打印一致性自检，修复所有问题后导出高清 PDF"
+  ]
+}
