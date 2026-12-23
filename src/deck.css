@@ -116,6 +116,18 @@ a { color: inherit; text-underline-offset: 3px; }
 .code .c { color: #939da2; }
 .code .n { color: var(--blue); }
 
+/* 数学公式（KaTeX 构建期离线内联） */
+.katex { font-size: 1.05em; }
+.katex .accent { color: inherit; }
+.equation {
+  margin: 0; padding: 14px 20px; background: #f7f9fa; border-left: 3px solid var(--blue);
+  border-radius: 0 5px 5px 0; font-size: 22px; line-height: 1.45; overflow-x: auto; overflow-y: hidden;
+}
+.equation.accent { border-left-color: var(--red); background: #fdf6f5; }
+.equation.clean { background: transparent; border-left: 0; padding: 6px 0; text-align: center; font-size: 26px; }
+.equation .katex-display { margin: 0; }
+.equation:not(.clean) .katex-display > .katex { text-align: left; }
+
 /* 表格 */
 .table { width: 100%; border-collapse: collapse; font-size: 18px; }
 .table th {
@@ -151,8 +163,8 @@ a { color: inherit; text-underline-offset: 3px; }
 
 /* KPI */
 .kpis { display: flex; gap: 46px; align-items: flex-end; }
-.kpi b { display: block; font-size: 46px; line-height: 1; font-weight: 650; font-variant-numeric: tabular-nums; }
-.kpi span { display: block; font-size: 15px; color: var(--muted); margin-top: 8px; }
+.kpi > b { display: block; font-size: 46px; line-height: 1; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi > span { display: block; font-size: 15px; color: var(--muted); margin-top: 8px; }
 .kpi.hot b { color: var(--red); }
 
 /* 两栏 */
@@ -237,8 +249,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .cover h1 em { font-style: normal; color: var(--red); }
 .cover-sub { font-size: 22px; line-height: 1.6; color: var(--muted); margin-top: 26px; max-width: 860px; }
 .cover-stats { display: flex; gap: 54px; margin-top: 46px; padding-top: 26px; border-top: 1px solid var(--line); }
-.cover-stats b { display: block; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
-.cover-stats span { display: block; font-size: 14px; color: var(--muted); margin-top: 7px; }
+.cover-stats > div > b, .cover-stats > b { display: block; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cover-stats > div > span, .cover-stats > span { display: block; font-size: 14px; color: var(--muted); margin-top: 7px; }
 
 /* ---------- 对话框 ---------- */
 dialog {
@@ -361,7 +373,7 @@ body.presenter .speaker-panel {
   .slides { width: 1280px; height: auto; transform: none !important; }
   .slide, .slide[hidden] {
     display: flex !important; position: relative; width: 1280px; height: 720px; min-height: 0;
-    padding: 42px 70px 26px; break-after: page; page-break-after: always;
+    break-after: page; page-break-after: always;
     print-color-adjust: exact; -webkit-print-color-adjust: exact;
   }
   .slide:last-child { break-after: auto; page-break-after: auto; }

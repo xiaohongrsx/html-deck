@@ -154,8 +154,10 @@ async function run(command) {
 }
 
 run(command).then(code => {
+  if (command === "check" || command === "export") process.exit(code);
   if (code !== 0) process.exitCode = code;
 }).catch(error => {
   console.error(`✗ ${error.message}`);
+  if (command === "check" || command === "export") process.exit(1);
   process.exitCode = 1;
 });

@@ -226,9 +226,17 @@ export async function startBrowser({headless = true, width = 1440, height = 900}
     },
     async close() {
       live.delete(record);
-      try { child.kill(); } catch {}
-      await sleep(250);
-      try { await fs.rm(profile, {recursive: true, force: true}); } catch {}
+      if (process.platform === "win32" && child?.pid) {
+        await new Promise(resolve => {
+          const killer = spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], {stdio: "ignore"});
+          killer.on("close", resolve);
+          killer.on("error", resolve);
+        });
+      } else {
+        try { child.kill(); } catch {}
+      }
+      await sleep(150);
+      try { await fs.rm(profile, {recursive: true, force: true, maxRetries: 3, retryDelay: 100}); } catch {}
     },
   };
 }

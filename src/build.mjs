@@ -6,6 +6,7 @@ import {existsSync, readFileSync} from "node:fs";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {code, escapeHtml as escape} from "./build-lib.mjs";
+import {math, mathBlock, mathClean, getKatexStyles} from "./math.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PACKAGE = JSON.parse(readFileSync(path.join(HERE, "..", "package.json"), "utf8"));
@@ -105,7 +106,7 @@ async function loadContent(deckDir) {
     return data;
   };
 
-  const helpers = {code, image};
+  const helpers = {code, image, math, mathBlock, mathClean, escape};
   let body = module.default ?? module;
   if (typeof body === "function") body = await body(helpers);
 
@@ -180,6 +181,8 @@ export async function buildDeck({dir = ".", out, quiet = false} = {}) {
   };
   const metadataJson = JSON.stringify(metadata).replace(/</g, "\\u003c");
 
+  const hasMath = sections.includes('class="katex"');
+  const katexStyles = hasMath ? await getKatexStyles() : "";
   const baseStyles = await fs.readFile(path.join(HERE, "deck.css"), "utf8");
   const themeFile = path.join(deckDir, "theme.css");
   const themeStyles = existsSync(themeFile) ? await fs.readFile(themeFile, "utf8") : "";
@@ -194,7 +197,7 @@ export async function buildDeck({dir = ".", out, quiet = false} = {}) {
   <meta name="generator" content="html-deck ${PACKAGE.version}">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>${escape(metadata.title)}</title>
-  <style>${baseStyles}${themeStyles ? `\n${themeStyles}` : ""}</style>
+  <style>${katexStyles ? `${katexStyles}\n` : ""}${baseStyles}${themeStyles ? `\n${themeStyles}` : ""}</style>
 </head>
 <body>
   <main class="app" aria-label="${escape(metadata.title)}">

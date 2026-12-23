@@ -8,3 +8,4 @@ export {exportDeck} from "./src/export.mjs";
 export {scaffold} from "./src/scaffold.mjs";
 export {startBrowser, findChrome, connect} from "./src/chrome.mjs";
 export {code, highlight, escapeHtml} from "./src/build-lib.mjs";
+export {math, mathBlock, mathClean, renderMath} from "./src/math.mjs";

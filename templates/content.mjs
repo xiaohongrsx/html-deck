@@ -1,6 +1,7 @@
 /* ============================================================================
    content.mjs — 你的演示内容
    一页一个对象：id / heading / html / notes / seconds / sources / stage / script / transition
+   公式助手：math`\nabla_\theta J(\theta)`（行内） · math.block`\mathcal{L} = \dots`（块级）
    改完运行：html-deck build
    ========================================================================== */
 export const meta = {
@@ -19,7 +20,7 @@ export const logic = [
   {range: "5", gained: "确认结论成立", open: "下一步怎么验证"},
 ];
 
-export const slides = ({code, image}) => [
+export const slides = ({code, image, math}) => [
   {
     id: "cover",
     short: "封面",
