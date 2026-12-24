@@ -1,9 +1,9 @@
 {
   "name": "html-deck",
   "displayName": "HTML Deck · 学术演示引擎",
-  "description": "基于 html-deck 的单文件离线 HTML 幻灯片与口播讲稿插件：内置 Swiss-Engineering 学术视觉预设与教室投影字号体系、场景化冷受众叙事指南、第一人称双窗口同步提词视图（按 N）、构建期离线 KaTeX 数学公式，以及无头浏览器版心与 PDF 打印双重自检。",
+  "description": "基于 html-deck 的单文件离线 HTML 幻灯片与口播讲稿插件（v0.4.0）：内置双视觉预设（Swiss-Engineering 工科预设 + 清华大学学术组会/答辩 THU-Beamer 纯白清华紫零绿预设）、纯 CSS 交互标签页与一键跳节、模块化长汇报拆分、第一人称双窗口同步提词视图（按 N）、构建期离线 KaTeX 数学公式，以及全页全 Tab 横纵版心 + PDF 打印双重自检。",
   "logo": "assets/logo.svg",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": "xiaohongrsx",
   "homepage": "https://xiaohongrsx.github.io/html-deck/",
   "repository": {
@@ -11,8 +11,8 @@
     "url": "https://github.com/xiaohongrsx/html-deck.git"
   },
   "suggestedPrompts": [
-    "把当前目录下的研究报告和实验结果整理成一份 10 分钟课堂展示 PPT（套用 Swiss-Engineering 主题、配第一人称提词稿与离线公式）",
-    "把当前实验日志整理成一份 15 分钟组会进度复盘 PPT（结论先行，附实验配置条与逐页口播讲稿）",
-    "清理旧截图并对当前 HTML Deck 运行完整版心、讲者视图与 PDF 打印一致性自检，修复所有问题后导出高清 PDF"
+    "把当前目录下的论文材料整理成一份清华学术组会汇报 PPT（套用清华紫纯白零绿预设、配纯 CSS 对比标签页、第一人称提词稿与离线公式）",
+    "把当前目录下的研究报告和实验结果整理成一份 10 分钟课堂展示 PPT（套用 Swiss-Engineering 主题、配实验配置条与逐页口播讲稿）",
+    "清理旧截图并对当前 HTML Deck 运行全页全 Tab 横纵版心、讲者视图与 PDF 打印一致性自检，修复所有问题后导出高清 PDF"
   ]
 }

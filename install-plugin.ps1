@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-  一键安装 html-deck Antigravity 插件（v0.3.0）并链接 CLI 命令。
+  一键安装 html-deck Antigravity 插件（v0.4.0）并链接 CLI 命令。
 .DESCRIPTION
   将仓库内的 plugin/ 目录复制到 ~/.gemini/config/plugins/html-deck/，
   检查 Node.js >= 22，并尝试执行 npm link 注册全局 html-deck 命令。
@@ -24,7 +24,7 @@ if (-not (Test-Path $PluginManifest)) {
 }
 
 $manifest = Get-Content -LiteralPath $PluginManifest -Raw -Encoding UTF8 | ConvertFrom-Json
-$pluginVersion = if ($manifest.version) { $manifest.version } else { "0.3.0" }
+$pluginVersion = if ($manifest.version) { $manifest.version } else { "0.4.0" }
 
 Write-Host ""
 Write-Host "=== html-deck Antigravity 插件安装器 (v$pluginVersion) ===" -ForegroundColor Cyan

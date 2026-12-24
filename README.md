@@ -42,10 +42,10 @@ html-deck build --open
 
 | 命令 | 作用 |
 | --- | --- |
-| `html-deck new <目录>` | 建一个 deck（`content.mjs` + `theme.css` + `images/`） |
+| `html-deck new <目录>` | 建一个 deck（支持 `--theme default\|swiss\|tsinghua` 一键套用预设） |
 | `html-deck build [目录]` | 构建 → `index.html` + `讲稿.md` |
 | `html-deck dev [目录]` | 盯着文件改，存盘自动重建 |
-| `html-deck check [目录]` | 自检版心溢出；`--sync` 验讲者视图；`--pdf` 验打印页数 |
+| `html-deck check [目录]` | 静态 DOM + 全页全 Tab 横纵版心与交互自检；`--sync` 验讲者视图；`--pdf` 验打印页数 |
 | `html-deck export [目录]` | `--pdf` 出 PDF，`--png` 出每页 PNG（`--scale` 改像素密度） |
 
 `build` / `check` / `export` 不带目录时用当前目录；`--open` 构建完直接开浏览器。
@@ -114,21 +114,19 @@ math.block`\mathcal{L}(\theta) = \mathbb{E}[r_t]`      // 块级公式（带左�
 
 配色改 `theme.css` 顶部的变量即可。
 
-## Swiss-Engineering 学术视觉主题
+## 双套学术视觉预设（Swiss-Engineering & 清华学术组会）
 
-除了默认样式，仓库内置了面向课堂投影与学术答辩的 Swiss-Engineering 主题预设 [`templates/swiss-theme.css`](templates/swiss-theme.css)：三级冷灰表面高度（`#F6F7F9` / `#FFFFFF` / `#FAFBFD`）、七组语义色阶、投影可读性字号下限、图纸画布 `.viz-stage`、实验配置条 `.exp-cfg-bar`、底边微条表格 `.swiss-table .score-bar`、紫色核验卡 `.panel-defer` 与极简收尾 `.closing-stage`。
+除了极简默认样式，仓库内置两套开箱即用的学术视觉预设，新建时用 `--theme` 一键套用：
 
-一行命令套用到任意 deck：
+1. **Swiss-Engineering 预设（`--theme swiss` → [`templates/swiss-theme.css`](templates/swiss-theme.css)）**：面向工科系统架构、工程课堂展示与技术方案评审；柔灰 `#F6F7F9` 底板 + 工程图纸点阵 + 七组语义色阶 + `.exp-cfg-bar` / `.swiss-table .score-bar` / `.panel-defer` / `.cmp-deck` / `.closing-stage`。
+2. **清华学术组会预设（`--theme tsinghua` → [`templates/tsinghua-seminar-theme.css`](templates/tsinghua-seminar-theme.css)）**：面向清华大学及高校 CS/AI 组会、论文精读与开题/结题答辩；纯白 `#FFFFFF` 画布 + 官方清华紫 `#660874`/`#4A0555` + 品红 `#B01E3A` + 学术靛蓝 `#2B4C7E` + 青铜金 `#9A631A`（**全稿零绿色/零青色**）、Beamer 导航栏、LaTeX `booktabs` 三线表、纯 CSS `.cmp-deck` 对比标签页、`.author-strip` 与一键跳节 `.skip-jump-btn`。
 
 ```bash
-cp templates/swiss-theme.css 你的汇报目录/theme.css
+html-deck new 组会汇报 --theme tsinghua
+html-deck new 课堂展示 --theme swiss
 ```
 
-Windows（PowerShell）：
-
-```powershell
-Copy-Item .\templates\swiss-theme.css .\你的汇报目录\theme.css
-```
+也可以直接把 `templates/tsinghua-seminar-theme.css` 或 `templates/swiss-theme.css` 复制为已有 deck 的 `theme.css`。
 
 ## 讲稿
 
@@ -154,13 +152,13 @@ Copy-Item .\templates\swiss-theme.css .\你的汇报目录\theme.css
 ## 自检
 
 ```bash
-html-deck check              # 每页溢出 + 距底边余量
+html-deck check              # 静态 DOM（重复 id/.cmp-deck/锚点）+ 全页全 Tab 横纵版心与交互自检
 html-deck check --shots      # 顺便截图到 .preview/
-html-deck check --sync       # 真开两个窗口验证 postMessage 双向同步
+html-deck check --sync       # 真开两个窗口验证 postMessage 双向同步（兼容任意页数）
 html-deck check --pdf        # 打印 PDF 数页数
 ```
 
-「底边余量」是负数就说明内容压到页脚了。改内容或换组件，别靠肉眼估。
+「底边余量」是负数或报出 `[越界]`（横向撑破 1280px、表格宽于父容器、容器滚动溢出、导航栏折行或隐藏 Tab 溢出）时，改内容或换组件，别靠肉眼估。
 
 ## 讲者视图
 
@@ -173,9 +171,9 @@ html-deck check --pdf        # 打印 PDF 数页数
 
 浏览器第一次会问是否允许弹窗，允许即可。
 
-## Antigravity 插件（v0.3.0）
+## Antigravity 插件（v0.4.0）
 
-[`plugin/`](plugin/) 目录内置了完整可移植的 Antigravity 插件（含 `SKILL.md` 制作与验收指南、`deck-author` 排版自检子智能体、`swiss-theme.css` 预设与编辑工艺避坑手册）。换一台电脑 30 秒即可一键配置完毕：
+[`plugin/`](plugin/) 目录内置了完整可移植的 Antigravity 插件（含 `SKILL.md` 双预设制作与验收指南、`deck-author` 排版自检子智能体、`swiss-theme.css` 与 `tsinghua-seminar-theme.css` 双预设、`plot_style_thu.py`、组件参考、编辑工艺避坑手册与 `verify_deck_all_tabs.py` 全状态审计脚本）。换一台电脑 30 秒即可一键配置完毕：
 
 ```bash
 git clone https://github.com/xiaohongrsx/html-deck.git
@@ -250,8 +248,8 @@ src/check.mjs      版心 / 同步 / PDF 自检
 src/export.mjs     PDF 与 PNG 导出
 src/chrome.mjs     无头浏览器与 CDP 客户端（零依赖）
 src/scaffold.mjs   脚手架
-templates/         new 用的模板 + swiss-theme.css 学术视觉主题
-plugin/            Antigravity 插件（v0.3.0，配 install-plugin.ps1 / .sh）
+templates/         new 用的模板 + swiss-theme.css / tsinghua-seminar-theme.css 双预设
+plugin/            Antigravity 插件（v0.4.0，配 install-plugin.ps1 / .sh）
 examples/demo/     7 页示例（含产物）
 docs/              设计说明、截图与 GitHub Pages 首页
 ```

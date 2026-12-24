@@ -19,10 +19,10 @@ const PACKAGE = JSON.parse(readFileSync(path.join(HERE, "package.json"), "utf8")
 const HELP = `html-deck ${PACKAGE.version} — 单文件 HTML 演示引擎
 
 用法
-  html-deck new <目录> [--title "标题"]        新建一个 deck
+  html-deck new <目录> [--title "标题"] [--theme default|swiss|tsinghua]
   html-deck build [目录]                       构建 → index.html + 讲稿.md
   html-deck dev [目录]                         监听改动，自动重建
-  html-deck check [目录] [--sync] [--pdf]      自检：版心溢出 / 双窗口同步 / PDF 页数
+  html-deck check [目录] [--sync] [--pdf]      自检：全页全 Tab 横纵版心 / 双窗口同步 / PDF 页数
   html-deck export [目录] [--pdf] [--png]      导出：PDF 一份，或每页一张 PNG
 
 选项
@@ -30,18 +30,19 @@ const HELP = `html-deck ${PACKAGE.version} — 单文件 HTML 演示引擎
   --shots         自检时把每页截图存到 .preview/
   --scale <n>     PNG 的像素倍率，默认 2（1280×720 版式 → 2560×1440）
   --title <文字>   new 时替换标题
+  --theme <预设>   new 时套用主题预设：default（默认）| swiss | tsinghua
   --force         new 时覆盖已有 content.mjs
   --quiet         只输出错误
 
 例子
-  html-deck new 组会汇报
+  html-deck new 组会汇报 --theme tsinghua
   cd 组会汇报 && html-deck build --open
   html-deck check --sync --pdf
   html-deck export --all
 `;
 
 const argv = process.argv.slice(2);
-const valueFlags = new Set(["title", "scale"]);
+const valueFlags = new Set(["title", "scale", "theme"]);
 const flags = new Map();
 const positionals = [];
 for (let index = 0; index < argv.length; index++) {
@@ -74,7 +75,11 @@ async function run(command) {
         console.error("用法：html-deck new <目录>");
         return 1;
       }
-      await scaffold(target, {force: flags.has("force"), title: flags.get("title")});
+      await scaffold(target, {
+        force: flags.has("force"),
+        title: flags.get("title"),
+        theme: flags.get("theme") || "default",
+      });
       return 0;
     }
 

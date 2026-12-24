@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 一键安装 html-deck Antigravity 插件（v0.3.0）并链接 CLI 命令。
+# 一键安装 html-deck Antigravity 插件（v0.4.0）并链接 CLI 命令。
 # 用法：bash ./install-plugin.sh [--skip-link]
 
 SKIP_NPM_LINK=0
@@ -34,7 +34,7 @@ if [ ! -f "$PLUGIN_MANIFEST" ]; then
 fi
 
 PLUGIN_VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$PLUGIN_MANIFEST" | head -n 1)"
-PLUGIN_VERSION="${PLUGIN_VERSION:-0.3.0}"
+PLUGIN_VERSION="${PLUGIN_VERSION:-0.4.0}"
 
 echo ""
 echo "=== html-deck Antigravity 插件安装器 (v${PLUGIN_VERSION}) ==="

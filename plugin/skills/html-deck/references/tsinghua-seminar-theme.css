@@ -1,0 +1,2283 @@
+/* ============================================================================
+   tsinghua-seminar-theme.css — Tsinghua Academic Group-Meeting Preset for html-deck
+   Dual-Preset Companion to references/swiss-theme.css (Industrial/Engineering).
+   Use for: 清华大学及高校 CS/AI 学术组会、论文精读、开题/中期/结题答辩。
+   Palette: Official Tsinghua Purple (#660874 / #4A0555), Magenta-Crimson (#B01E3A),
+            Academic Indigo (#2B4C7E), Warm Bronze-Gold (#9A631A) on Pure White (#FFFFFF).
+   ZERO Green/Teal anywhere · 1280×720 Locked Canvas · Full @media print Parity.
+   Copy into <deck>/theme.css (loaded directly after engine/src/deck.css).
+   ========================================================================== */
+
+:root {
+  /* --- Pure White Academic Canvas & Lavender-Slate Surface Elevation (THU VI) --- */
+  --bg: #FFFFFF;
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-tint: #FAF7FC;
+  --surface-alt: #F3ECF6;
+  --vellum: #FFFFFF;
+  --soft: #ECE7F0;
+
+  /* --- Violet-Slate Academic Hairlines & Charcoal Ink --- */
+  --border: #E4DCEB;
+  --border-strong: #C8B9D6;
+  --line: #E4DCEB;
+  --ink: #1C1917;
+  --ink-secondary: #3D3745;
+  --ink-muted: #6C6478;
+  --muted: #6C6478;
+
+  /* --- Official Tsinghua University VI Purple Palette (#660874) --- */
+  --thu-purple: #660874;
+  --thu-deep: #4A0555;
+  --thu-mid: #7E248C;
+  --thu-magenta: #9B287B;
+  --thu-tint: #F6F0F8;
+  --thu-tint-2: #EDE2F2;
+  --thu-border: #D2B8DF;
+
+  /* --- 7 Semantic Color Triads (ZERO Green / ZERO Teal) --- */
+  /* 1. Legacy --teal* remapped 100% to Official Tsinghua Purple */
+  --teal: #660874;
+  --teal-ink: #52065E;
+  --teal-bg: #F6F0F8;
+  --teal-border: #D2B8DF;
+
+  /* 2. Academic Indigo — AI Infra / analytical baseline (replaces bright blue & green) */
+  --blue: #2B4C7E;
+  --blue-ink: #1E3A5F;
+  --blue-bg: #EFF3F9;
+  --blue-border: #B8C9E0;
+
+  /* 3. Warm Terracotta — Secondary comparison / cost callout */
+  --orange: #A3431B;
+  --orange-ink: #7F3111;
+  --orange-bg: #FDF3EE;
+  --orange-border: #EBC3B0;
+
+  /* 4. Warm Bronze-Gold (THUGold) — Embodied / threshold / caution */
+  --amber: #9A631A;
+  --amber-ink: #7A4B0E;
+  --amber-bg: #FBF6EC;
+  --amber-border: #E3CBA0;
+
+  /* 5. Violet-Slate — Default baseline, neutral structure, metadata */
+  --slate: #645E6E;
+  --slate-ink: #383340;
+  --slate-bg: #F7F5F9;
+  --slate-border: #D4CEDB;
+
+  /* 6. Tsinghua Magenta-Crimson — Critical finding / failure mode / high-priority alert */
+  --crimson: #B01E3A;
+  --crimson-ink: #8E152D;
+  --crimson-bg: #FDF2F4;
+  --crimson-border: #EABAC4;
+
+  /* 7. Tsinghua Purple — Epistemic verification (.panel-defer) & methodology */
+  --purple: #660874;
+  --purple-ink: #4A0555;
+  --purple-bg: #F6F0F8;
+  --purple-border: #D2B8DF;
+
+  /* 8–9. Academic Sub-Domain Accents (Indigo = Systems/Infra, Plum = Model/Arch) */
+  --navy: #2B4C7E;
+  --navy-ink: #1E3A5F;
+  --navy-bg: #EFF3F9;
+  --navy-border: #B8C9E0;
+
+  --plum: #6D3B8E;
+  --plum-ink: #532670;
+  --plum-bg: #F4EEFA;
+  --plum-border: #D0BCE3;
+
+  /* Map deck.css built-in accent hooks to Tsinghua VI */
+  --red: var(--crimson);
+  --green: var(--thu-purple);
+
+  /* --- Local-First Classroom Typography Stack (Zero CDN) --- */
+  --font-body: "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, ui-monospace, monospace;
+
+  font-family: var(--font-body);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--soft);
+  color: var(--ink);
+  text-autospace: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.frame {
+  background: var(--bg);
+  box-shadow: 0 4px 28px rgba(74, 5, 85, 0.10);
+}
+
+.progress {
+  height: 3px;
+  background: #E8DFEE;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #4A0555 0%, #660874 68%, #9B287B 100%);
+}
+
+/* ---------- Core Slide Geometry (THU-Beamer / THU-PPT Seminar Structure) ---------- */
+.slide {
+  padding: 26px 52px 18px;
+  gap: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+/* Full-bleed 5px Tsinghua Purple -> Magenta official VI top accent bar */
+.slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #4A0555 0%, #660874 68%, #9B287B 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Beamer-style horizontal section navigation bar */
+.story-position {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #9A90A6;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #ECE4F1;
+}
+.story-position .position-current {
+  color: var(--thu-purple);
+  font-weight: 750;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--thu-purple);
+  margin-bottom: -6px;
+}
+.story-position .sep {
+  color: #D2C7DC;
+}
+
+/* THU-PPT-Theme academic frametitle: 5px left Tsinghua Purple vertical bar + full-width rule */
+.slide h2 {
+  font-family: var(--font-display);
+  font-size: 29px;
+  line-height: 1.22;
+  font-weight: 750;
+  letter-spacing: -0.012em;
+  color: var(--thu-deep);
+  padding-left: 13px;
+  border-left: 5px solid var(--thu-purple);
+}
+.slide h2::after {
+  content: "";
+  display: block;
+  width: calc(100% + 13px);
+  height: 1.5px;
+  margin-top: 7px;
+  margin-left: -13px;
+  background: linear-gradient(90deg, #660874 0%, #C8B9D6 42%, #F1ECF5 100%);
+  border-radius: 0;
+}
+
+.slide-content {
+  gap: 11px;
+  min-height: 0;
+}
+
+.slide-footer {
+  padding-top: 6px;
+  border-top: 1.5px solid #D9CBE4;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+.slide-footer span:last-child {
+  font-family: var(--font-mono);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--thu-purple);
+}
+
+/* ---------- Cover Slide (Authentic Tsinghua Seminar Masthead) ---------- */
+.slide.cover {
+  padding: 52px 68px 24px 82px;
+  justify-content: center;
+  gap: 16px;
+  background: var(--bg);
+}
+/* Full-height 14px left Tsinghua Purple architectural column */
+.slide.cover::before {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: 14px;
+  height: auto;
+  background: linear-gradient(180deg, #4A0555 0%, #660874 68%, #9B287B 100%);
+}
+/* Subtle top academic purple rule */
+.slide.cover::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 82px;
+  right: 68px;
+  height: 2px;
+  background: linear-gradient(90deg, #660874 0%, #D2B8DF 38%, transparent 100%);
+  pointer-events: none;
+}
+.masthead-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--thu-purple);
+  margin: 0 0 12px;
+}
+.masthead-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--thu-purple);
+}
+.cover h1 {
+  font-family: var(--font-display);
+  font-size: 45px;
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.cover h1 em {
+  font-style: normal;
+  color: var(--thu-purple);
+}
+.cover-sub {
+  font-size: 19px;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+  margin-top: 14px;
+  max-width: 780px;
+}
+.cover-meta {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 2px solid var(--thu-purple);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  font-size: 15px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cover-meta b,
+.cover-meta strong {
+  color: var(--thu-deep);
+  font-weight: 700;
+}
+/* Unified Tsinghua lavender summary strip on Cover (eliminates rainbow SaaS boxes) */
+.cover .kpi-cell {
+  border-radius: 2px;
+  background: var(--surface-tint);
+  border: 1px solid var(--thu-border);
+  border-top: 3px solid var(--thu-purple);
+}
+.cover .kpi-cell.is-crimson {
+  background: var(--crimson-bg);
+  border-color: var(--crimson-border);
+  border-top-color: var(--crimson);
+}
+.cover .kpi-cell.is-blue,
+.cover .kpi-cell.is-teal {
+  border-top-color: var(--thu-purple);
+}
+
+/* ---------- Classroom Projection Typography Floor ---------- */
+/* Floor: h2=30px, .lead=19px, body/bullets/table=15.5-17px, metadata>=12.5px */
+.lead {
+  font-size: 19px;
+  line-height: 1.46;
+  color: var(--ink);
+  font-weight: 450;
+}
+.lead em {
+  font-style: normal;
+  color: var(--teal-ink);
+  font-weight: 700;
+}
+.lead strong,
+.lead b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.h3 {
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+}
+.tiny {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.mono,
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+}
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--ink);
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: none;
+}
+.bullets > div {
+  position: relative;
+  padding-left: 20px;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+.bullets > div::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.56em;
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: var(--teal);
+}
+.bullets > div.blue-dot::before { background: var(--blue); }
+.bullets > div.orange-dot::before { background: var(--orange); }
+.bullets > div.purple-dot::before { background: var(--purple); }
+.bullets > div.crimson-dot::before { background: var(--crimson); }
+.bullets b,
+.bullets strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- Offline KaTeX Styling (Keep >=1.05em for Crisp '=' Strokes) ---------- */
+.katex {
+  font-size: 1.06em;
+  color: inherit;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+.equation {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--blue);
+  border-radius: 5px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.equation.is-teal,
+.equation.accent {
+  border-color: var(--teal-border);
+  border-left-color: var(--teal);
+  background: var(--teal-bg);
+}
+.equation.is-blue {
+  border-color: var(--blue-border);
+  border-left-color: var(--blue);
+  background: var(--blue-bg);
+}
+.equation.is-orange {
+  border-color: var(--orange-border);
+  border-left-color: var(--orange);
+  background: var(--orange-bg);
+}
+.equation.is-purple {
+  border-color: var(--purple-border);
+  border-left-color: var(--purple);
+  background: var(--purple-bg);
+}
+.equation.compact {
+  padding: 7px 12px;
+  font-size: 17.5px;
+}
+.equation.clean {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  text-align: center;
+  font-size: 21px;
+}
+.equation .katex-display {
+  margin: 0;
+}
+
+/* ---------- Engine Guard #1: Defensive Grids (Accurate spare & Flush Right Columns) ---------- */
+/* Overrides deck.css .split { flex: 1; } to prevent artificial box stretch & spare distortion */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  flex: 0 0 auto;
+  min-height: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.split > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.split.fill { flex: 1; }
+.split.stretch,
+.split.align-stretch { align-items: stretch; }
+.split.ratio-64-36 { grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); }
+.split.ratio-62-38 { grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); }
+.split.ratio-60-40,
+.split.ratio-6-4 { grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); }
+.split.ratio-58-42 { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+.split.ratio-56-44 { grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); }
+.split.ratio-55-45 { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
+.split.ratio-42-58 { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+.split.ratio-40-60,
+.split.ratio-4-6 { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+.split.ratio-38-62 { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); }
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.stack.tight { gap: 9px; }
+.stack.loose { gap: 16px; }
+/* Pair with .split.align-stretch so stacked right cards align flush with a tall left figure */
+.stack.fill-cards {
+  gap: 14px;
+}
+.stack.fill-cards > * {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* Never convert HTML <table> into flex-column (breaks thead/tbody column alignment) */
+.stack.fill-cards > table {
+  display: table;
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.cards.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ---------- Architectural Beamer Blocks & Top-Accented Pillar Cards ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 14px 17px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+}
+.panel-sub {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  margin: 2px 0 0;
+}
+.panel-body {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+.panel-body b,
+.panel-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 3px Top-Accented Academic Pillar Cards (Unified THU Beamer Blocks) */
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--thu-purple);
+  border-radius: 2px;
+  padding: 14px 17px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.pillar-card.is-teal    { border-top-color: var(--teal); }
+.pillar-card.is-blue    { border-top-color: var(--blue); }
+.pillar-card.is-orange  { border-top-color: var(--orange); }
+.pillar-card.is-amber   { border-top-color: var(--amber); }
+.pillar-card.is-crimson { border-top-color: var(--crimson); }
+.pillar-card.is-slate   { border-top-color: var(--slate); }
+.pillar-card.is-purple  { border-top-color: var(--purple); }
+
+.pillar-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--slate-ink);
+}
+.pillar-card.is-teal    .pillar-kicker { color: var(--teal-ink); }
+.pillar-card.is-blue    .pillar-kicker { color: var(--blue-ink); }
+.pillar-card.is-orange  .pillar-kicker { color: var(--orange-ink); }
+.pillar-card.is-amber   .pillar-kicker { color: var(--amber-ink); }
+.pillar-card.is-crimson .pillar-kicker { color: var(--crimson-ink); }
+.pillar-card.is-purple  .pillar-kicker { color: var(--purple-ink); }
+
+.pillar-title {
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink);
+  margin: 0;
+}
+.pillar-body {
+  font-size: 15.8px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+.pillar-body b,
+.pillar-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.pillar-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ---------- 3.5px Left-Accented Beamer Regime / Interpretation Blocks ---------- */
+.regime-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--thu-purple);
+  border-radius: 2px;
+  padding: 10px 14px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.regime-card.is-teal    { border-left-color: var(--teal); }
+.regime-card.is-blue    { border-left-color: var(--blue); }
+.regime-card.is-orange  { border-left-color: var(--orange); }
+.regime-card.is-amber   { border-left-color: var(--amber); }
+.regime-card.is-crimson { border-left-color: var(--crimson); }
+.regime-card.is-slate   { border-left-color: var(--slate); }
+.regime-card.is-purple  { border-left-color: var(--purple); }
+
+.regime-card.is-teal.is-tint    { background: var(--teal-bg);    border-color: var(--teal-border);    border-left-color: var(--teal); }
+.regime-card.is-blue.is-tint    { background: var(--blue-bg);    border-color: var(--blue-border);    border-left-color: var(--blue); }
+.regime-card.is-orange.is-tint  { background: var(--orange-bg);  border-color: var(--orange-border);  border-left-color: var(--orange); }
+.regime-card.is-amber.is-tint   { background: var(--amber-bg);   border-color: var(--amber-border);   border-left-color: var(--amber); }
+.regime-card.is-crimson.is-tint { background: var(--crimson-bg); border-color: var(--crimson-border); border-left-color: var(--crimson); }
+.regime-card.is-purple.is-tint  { background: var(--purple-bg);  border-color: var(--purple-border);  border-left-color: var(--purple); }
+
+.regime-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.regime-body {
+  font-size: 15.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+.regime-body b,
+.regime-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- Clean Pure-White Academic Figure Stage (.viz-stage) ---------- */
+/* Attach .zoomable ONLY to <figure class="viz-stage zoomable">, NEVER to <svg> or interactive widgets */
+.viz-stage {
+  background: #FFFFFF;
+  border: 1px solid #DFD6E6;
+  border-radius: 2px;
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.viz-stage.zoomable {
+  cursor: zoom-in;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.viz-stage.zoomable:hover {
+  border-color: var(--thu-purple);
+  box-shadow: 0 2px 10px rgba(102, 8, 116, 0.12);
+}
+
+.viz-canvas {
+  position: relative;
+  padding: 10px 12px;
+  background-color: #FFFFFF;
+  background-image: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.viz-canvas.is-img {
+  padding: 6px 8px;
+  background-image: none;
+  background-color: #FFFFFF;
+}
+.viz-canvas.is-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 435px;
+  object-fit: contain;
+}
+.viz-stage.short .viz-canvas.is-img img { max-height: 315px; }
+.viz-stage.tall .viz-canvas.is-img img  { max-height: 465px; }
+
+.viz-canvas.is-hybrid {
+  padding: 12px 14px;
+  align-items: stretch;
+}
+
+.viz-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-body);
+}
+.viz-svg text {
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+.viz-svg .schem-mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+.viz-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 12px;
+  background: var(--surface-tint);
+  border-top: 1px solid var(--border);
+}
+.viz-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+  margin: 0;
+  min-width: 0;
+}
+.viz-fig-num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--thu-deep);
+  background: var(--thu-tint-2);
+  border: 1px solid var(--thu-border);
+  border-radius: 2px;
+  padding: 0 6px;
+  line-height: 1.5;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- Purple Epistemic-Honesty / Verification Card (.panel-defer) ---------- */
+.panel.panel-defer {
+  background: var(--purple-bg);
+  border: 1.5px solid var(--purple-border);
+  border-radius: 6px;
+  padding: 12px 15px;
+  gap: 8px;
+}
+.panel.panel-defer .panel-title,
+.defer-title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--purple-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+}
+.defer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.defer-list.c2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.defer-list.c3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.defer-item {
+  background: rgba(255, 255, 255, 0.80);
+  border: 1px solid var(--purple-border);
+  border-radius: 5px;
+  padding: 8px 11px;
+  font-size: 15.5px;
+  line-height: 1.46;
+  color: var(--ink-secondary);
+}
+.defer-item b,
+.defer-item strong {
+  color: var(--purple-ink);
+  font-weight: 700;
+}
+
+/* ---------- Takeaway Banner (Clean THU Academic Callout) ---------- */
+.takeaway-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--thu-purple);
+  border-radius: 2px;
+  padding: 9px 14px;
+  font-size: 16px;
+  line-height: 1.46;
+  color: var(--ink-secondary);
+}
+.takeaway-bar b,
+.takeaway-bar strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.takeaway-bar.is-teal    { background: var(--teal-bg);    border-color: var(--teal-border);    border-left-color: var(--teal); }
+.takeaway-bar.is-blue    { background: var(--blue-bg);    border-color: var(--blue-border);    border-left-color: var(--blue); }
+.takeaway-bar.is-orange  { background: var(--orange-bg);  border-color: var(--orange-border);  border-left-color: var(--orange); }
+.takeaway-bar.is-amber   { background: var(--amber-bg);   border-color: var(--amber-border);   border-left-color: var(--amber); }
+.takeaway-bar.is-crimson { background: var(--crimson-bg); border-color: var(--crimson-border); border-left-color: var(--crimson); }
+.takeaway-bar.is-purple  { background: var(--purple-bg);  border-color: var(--purple-border);  border-left-color: var(--purple); }
+.takeaway-bar.is-slate   { background: var(--slate-bg);   border-color: var(--slate-border);   border-left-color: var(--slate); }
+
+.takeaway-bar.is-teal    b { color: var(--teal-ink); }
+.takeaway-bar.is-blue    b { color: var(--blue-ink); }
+.takeaway-bar.is-orange  b { color: var(--orange-ink); }
+.takeaway-bar.is-amber   b { color: var(--amber-ink); }
+.takeaway-bar.is-crimson b { color: var(--crimson-ink); }
+.takeaway-bar.is-purple  b { color: var(--purple-ink); }
+
+/* Keep deck.css built-in .callout harmonized */
+.callout {
+  border: 1px solid var(--blue-border);
+  border-left: 3.5px solid var(--blue);
+  background: var(--blue-bg);
+  border-radius: 5px;
+  padding: 10px 15px;
+  font-size: 16px;
+  line-height: 1.46;
+  color: var(--ink-secondary);
+}
+.callout.warn {
+  border-color: var(--crimson-border);
+  border-left-color: var(--crimson);
+  background: var(--crimson-bg);
+}
+
+/* ---------- Baseline-Grounded KPI Strip (.kpi-strip) ---------- */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.kpi-strip.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kpi-strip.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.kpi-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--thu-purple);
+  border-radius: 2px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.kpi-cell.is-blue    { border-top-color: var(--blue); }
+.kpi-cell.is-orange  { border-top-color: var(--orange); }
+.kpi-cell.is-amber   { border-top-color: var(--amber); }
+.kpi-cell.is-crimson { border-top-color: var(--crimson); }
+.kpi-cell.is-purple  { border-top-color: var(--purple); }
+.kpi-cell.is-slate   { border-top-color: var(--slate); }
+
+.kpi-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+.kpi-val-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.18;
+  color: var(--ink);
+}
+.kpi-val.is-teal    { color: var(--teal-ink); }
+.kpi-val.is-blue    { color: var(--blue-ink); }
+.kpi-val.is-orange  { color: var(--orange-ink); }
+.kpi-val.is-crimson { color: var(--crimson-ink); }
+.kpi-val.is-purple  { color: var(--purple-ink); }
+
+.kpi-delta {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--slate-border);
+  background: var(--slate-bg);
+  color: var(--slate-ink);
+  white-space: nowrap;
+}
+.kpi-delta.is-teal,
+.kpi-delta.is-up     { background: var(--teal-bg);    border-color: var(--teal-border);    color: var(--teal-ink); }
+.kpi-delta.is-blue   { background: var(--blue-bg);    border-color: var(--blue-border);    color: var(--blue-ink); }
+.kpi-delta.is-orange { background: var(--orange-bg);  border-color: var(--orange-border);  color: var(--orange-ink); }
+.kpi-delta.is-amber,
+.kpi-delta.is-warn   { background: var(--amber-bg);   border-color: var(--amber-border);   color: var(--amber-ink); }
+.kpi-delta.is-crimson{ background: var(--crimson-bg); border-color: var(--crimson-border); color: var(--crimson-ink); }
+.kpi-delta.is-purple { background: var(--purple-bg);  border-color: var(--purple-border);  color: var(--purple-ink); }
+
+.kpi-note {
+  font-size: 12.8px;
+  color: var(--ink-muted);
+  line-height: 1.32;
+}
+.kpi-strip.compact .kpi-cell {
+  padding: 7px 11px;
+  gap: 2px;
+}
+.kpi-strip.compact .kpi-val {
+  font-size: 21px;
+}
+
+/* ---------- Experiment Configuration Strip (.exp-cfg-bar) ---------- */
+.exp-cfg-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  min-height: 31px;
+  padding: 5px 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--slate);
+  border-radius: 5px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.exp-cfg-bar.is-blue    { border-left-color: var(--blue); }
+.exp-cfg-bar.is-teal    { border-left-color: var(--teal); }
+.exp-cfg-bar.is-amber   { border-left-color: var(--amber); }
+.exp-cfg-bar.is-crimson { border-left-color: var(--crimson); }
+.exp-cfg-bar.is-purple  { border-left-color: var(--purple); }
+.exp-cfg-bar .cfg-seg {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.exp-cfg-bar .cfg-k {
+  font-weight: 700;
+  color: var(--ink);
+}
+.exp-cfg-bar .cfg-div {
+  width: 1px;
+  height: 13px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+/* ---------- Minimalist Centered Closing Slide (.closing-stage · THU VI) ---------- */
+#slide-closing.slide.cover,
+.slide.cover:has(.closing-stage) {
+  padding: 52px 64px 24px;
+}
+#slide-closing.slide.cover::before,
+.slide.cover:has(.closing-stage)::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  width: auto;
+  height: 6px;
+  background: linear-gradient(90deg, #4A0555 0%, #660874 68%, #9B287B 100%);
+}
+#slide-closing.slide.cover::after,
+.slide.cover:has(.closing-stage)::after {
+  display: none;
+}
+#slide-closing .slide-content,
+.slide:has(.closing-stage) .slide-content {
+  justify-content: center;
+  align-items: center;
+}
+.closing-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px 32px;
+  max-width: 860px;
+  margin: auto;
+}
+.closing-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--thu-purple);
+  margin: 0 0 18px;
+}
+.closing-title {
+  font-family: var(--font-display);
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--thu-deep);
+  margin: 0;
+}
+.closing-accent {
+  width: 64px;
+  height: 3px;
+  background: var(--thu-purple);
+  border-radius: 0;
+  margin: 22px auto 20px;
+}
+.closing-sub {
+  font-size: 19.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  font-weight: 450;
+  margin: 0;
+}
+.closing-rule {
+  width: 460px;
+  max-width: 100%;
+  height: 1px;
+  background: var(--thu-border);
+  margin: 34px auto 20px;
+}
+.closing-meta {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.closing-meta b,
+.closing-meta strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+#slide-closing .slide-footer,
+.slide:has(.closing-stage) .slide-footer {
+  border-top: 0;
+  justify-content: flex-end;
+}
+#slide-closing .slide-footer span:first-child,
+.slide:has(.closing-stage) .slide-footer span:first-child {
+  display: none;
+}
+#slide-closing .slide-footer span:last-child,
+.slide:has(.closing-stage) .slide-footer span:last-child {
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+/* ---------- Academic Booktabs Three-Line Tables (.swiss-table) ---------- */
+.swiss-table {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  font-variant-numeric: tabular-nums;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 2px solid var(--thu-deep);
+  border-bottom: 2px solid var(--thu-deep);
+  border-radius: 0;
+  overflow: hidden;
+}
+.swiss-table thead th {
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--thu-deep);
+  background: var(--thu-tint);
+  border-bottom: 1.25px solid var(--thu-mid);
+  padding: 8px 11px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.swiss-table tbody th[scope="row"],
+.swiss-table tbody td {
+  padding: 9px 11px;
+  border-bottom: 1px solid #EFEAF3;
+  color: var(--ink-secondary);
+  vertical-align: middle;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.swiss-table tbody tr:last-child th,
+.swiss-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.swiss-table tbody th[scope="row"] {
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+}
+.swiss-table th.num-col,
+.swiss-table td.num-col {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  white-space: nowrap;
+}
+/* Use background-color ONLY so layered .score-bar linear-gradients are never clobbered */
+.swiss-table thead th.hero-col {
+  color: var(--teal-ink);
+  background-color: var(--teal-bg);
+  text-align: right;
+}
+.swiss-table td.hero-col {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-weight: 700;
+  color: var(--teal-ink);
+  background-color: var(--teal-bg);
+  text-align: right;
+  white-space: nowrap;
+}
+.swiss-table tbody tr.is-hero th,
+.swiss-table tbody tr.is-hero td {
+  background-color: var(--teal-bg);
+  color: var(--teal-ink);
+  font-weight: 700;
+}
+.swiss-table td.is-best {
+  font-weight: 700;
+  color: var(--teal-ink);
+}
+.swiss-table td.is-na {
+  color: #CBD5E1;
+  font-weight: 400;
+  background-image: none !important;
+}
+
+/* Bottom-Edge 3.5px Micro-Bar + Full-Width Track (never slices across cell digits) */
+.swiss-table td.score-bar {
+  --bar-edge: rgba(100, 116, 139, 0.62);
+  --bar-track: rgba(148, 163, 184, 0.22);
+  padding-bottom: 12px;
+  background-image:
+    linear-gradient(to right, var(--bar-edge) 0%, var(--bar-edge) calc(var(--pct, 0) * 1%), transparent calc(var(--pct, 0) * 1%)),
+    linear-gradient(to right, var(--bar-track) 0%, var(--bar-track) 100%);
+  background-size: calc(100% - 16px) 3.5px, calc(100% - 16px) 3.5px;
+  background-position: 8px calc(100% - 4px), 8px calc(100% - 4px);
+  background-repeat: no-repeat;
+}
+.swiss-table td.hero-col.score-bar,
+.swiss-table tr.is-hero td.score-bar,
+.swiss-table td.score-bar.is-teal {
+  --bar-edge: var(--thu-purple);
+  --bar-track: rgba(102, 8, 116, 0.16);
+}
+.swiss-table td.score-bar.is-blue    { --bar-edge: var(--blue); }
+.swiss-table td.score-bar.is-orange  { --bar-edge: var(--orange); }
+.swiss-table td.score-bar.is-crimson { --bar-edge: var(--crimson); }
+.swiss-table td.score-bar.is-best    { --bar-edge: var(--teal); }
+
+/* ---------- Semantic Pills (.pill.is-*) ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12.6px;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--slate-border);
+  background: var(--slate-bg);
+  color: var(--slate-ink);
+  white-space: nowrap;
+}
+.pill.is-teal    { background: var(--teal-bg);    border-color: var(--teal-border);    color: var(--teal-ink); }
+.pill.is-blue    { background: var(--blue-bg);    border-color: var(--blue-border);    color: var(--blue-ink); }
+.pill.is-orange  { background: var(--orange-bg);  border-color: var(--orange-border);  color: var(--orange-ink); }
+.pill.is-amber   { background: var(--amber-bg);   border-color: var(--amber-border);   color: var(--amber-ink); }
+.pill.is-crimson { background: var(--crimson-bg); border-color: var(--crimson-border); color: var(--crimson-ink); }
+.pill.is-slate   { background: var(--slate-bg);   border-color: var(--slate-border);   color: var(--slate-ink); }
+.pill.is-purple  { background: var(--purple-bg);  border-color: var(--purple-border);  color: var(--purple-ink); }
+
+/* ---------- 4-Step Methodology Spine (.step-spine) ---------- */
+.step-spine {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 11px 16px;
+}
+.spine-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 12px;
+  border-right: 1px dashed var(--border-strong);
+  min-width: 0;
+}
+.spine-item:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+.spine-k {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--purple-ink);
+  letter-spacing: 0.03em;
+}
+.spine-t {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.spine-d {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+/* ---------- Inline Interactive Demo Controls (.lab-toolbar) ---------- */
+.lab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  min-width: 0;
+}
+.lab-ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.seg-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px;
+  gap: 2px;
+}
+.seg-btn {
+  appearance: none;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.seg-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+}
+.seg-btn.is-active,
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--teal);
+  color: var(--teal-ink);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+.seg-btn.is-warn.is-active,
+.seg-btn.is-warn[aria-pressed="true"] {
+  border-color: var(--crimson);
+  color: var(--crimson-ink);
+  background: var(--crimson-bg);
+}
+.lab-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.lab-slider {
+  width: 138px;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.lab-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.lab-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.lab-stat span {
+  font-size: 12.6px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.lab-stat b {
+  font-family: var(--font-mono);
+  font-size: 16.5px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.lab-stat.is-teal      { background: var(--teal-bg);    border-color: var(--teal-border); }
+.lab-stat.is-teal b    { color: var(--teal-ink); }
+.lab-stat.is-blue      { background: var(--blue-bg);    border-color: var(--blue-border); }
+.lab-stat.is-blue b    { color: var(--blue-ink); }
+.lab-stat.is-crimson   { background: var(--crimson-bg); border-color: var(--crimson-border); }
+.lab-stat.is-crimson b { color: var(--crimson-ink); }
+
+/* ---------- Mode B Hybrid Schematic Helpers (HTML/CSS Grid + KaTeX + SVG Wire Layer) ---------- */
+.cell-strip {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  width: 100%;
+}
+.cell-strip.is-danger {
+  background: var(--crimson-bg);
+  border-color: var(--crimson-border);
+}
+.cell-slot {
+  min-height: 36px;
+  background: var(--surface);
+  border: 1px dashed #CBD5E1;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  position: relative;
+}
+.cell-slot.is-barrier-right {
+  border-right: 3px solid var(--crimson);
+}
+.cell-slot.is-gap {
+  background: var(--blue-bg);
+  border-color: var(--blue-border);
+  color: var(--blue-ink);
+  font-weight: 600;
+}
+.cell-token {
+  width: 88%;
+  height: 24px;
+  border-radius: 3.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12.6px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.cell-token.is-blue    { background: var(--blue); }
+.cell-token.is-amber   { background: var(--amber); }
+.cell-token.is-crimson { background: var(--crimson); }
+.cell-token.is-orange  { background: var(--orange); }
+.cell-token.is-teal    { background: var(--teal); }
+.cell-token.is-slate   { background: var(--slate); }
+.cell-token.is-empty   { background: transparent; color: var(--ink-muted); }
+
+/* 45-Degree Diagonal Hatched Surface Patterns (Zero Green) */
+.hatch-bg-teal    { background: repeating-linear-gradient(45deg, #F6F0F8 0 4px, #E9DAF0 4px 7px); }
+.hatch-bg-blue    { background: repeating-linear-gradient(45deg, #E8F1FE 0 4px, #D5E5FD 4px 7px); }
+.hatch-bg-amber   { background: repeating-linear-gradient(45deg, #FEF3C7 0 4px, #F9E2A0 4px 7px); }
+.hatch-bg-orange  { background: repeating-linear-gradient(45deg, #FEF2EC 0 4px, #FBD9CA 4px 7px); }
+.hatch-bg-crimson { background: repeating-linear-gradient(45deg, #FEF4F7 0 4px, #F9D7E2 4px 7px); }
+
+/* Multi-Stage Pipeline Grid + Pure-Geometry Orthogonal SVG Wire Layer */
+.pipe-stage {
+  position: relative;
+  width: 100%;
+}
+.pipe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  position: relative;
+  z-index: 2;
+  align-items: stretch;
+}
+.pipe-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pipe-grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.pipe-node {
+  background: var(--surface);
+  border: 1.25px solid var(--border-strong);
+  border-top: 2.5px solid var(--slate);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.pipe-node.is-teal    { border-color: var(--teal-border);    border-top: 2.5px solid var(--teal); }
+.pipe-node.is-blue    { border-color: var(--blue-border);    border-top: 2.5px solid var(--blue); }
+.pipe-node.is-orange  { border-color: var(--orange-border);  border-top: 2.5px solid var(--orange); }
+.pipe-node.is-amber   { border-color: var(--amber-border);   border-top: 2.5px solid var(--amber); }
+.pipe-node.is-crimson { border-color: var(--crimson-border); border-top: 2.5px solid var(--crimson); }
+.pipe-node.is-purple  { border-color: var(--purple-border);  border-top: 2.5px solid var(--purple); }
+
+.pipe-node-k {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.pipe-node.is-teal    .pipe-node-k { color: var(--teal-ink); }
+.pipe-node.is-blue    .pipe-node-k { color: var(--blue-ink); }
+.pipe-node.is-orange  .pipe-node-k { color: var(--orange-ink); }
+.pipe-node.is-amber   .pipe-node-k { color: var(--amber-ink); }
+.pipe-node.is-crimson .pipe-node-k { color: var(--crimson-ink); }
+.pipe-node.is-purple  .pipe-node-k { color: var(--purple-ink); }
+
+.pipe-node-t {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.28;
+}
+.pipe-node-b {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+.pipe-node-b b,
+.pipe-node-b strong {
+  color: var(--ink);
+}
+
+.svg-wire-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+/* ---------- Zoom Dialog Harmonization (Pure White Academic Stage) ---------- */
+.zoom-scroll {
+  background-color: #FAF7FC;
+  background-image: none;
+}
+
+/* ============================================================================
+   Academic Seminar & Comparison Extensions (Tsinghua VI Harmonized)
+   1. Pure-CSS Interactive Comparison Toggle (.cmp-deck / .cmp-t1..4 / .cmp-stack)
+   2. Compact First-Author Background Strip (.author-strip)
+   3. Domain, Category (C1–C6) & Year Badges (.tag-*)
+   4. Booktabs Diff Table & Claim/Observed/Delta Tokens (.diff-table / .val-*)
+   5. Evidence & Verification Card (.evidence-box / .stat-pair)
+   6. Optional Cross-Domain Section Divider Banner (.skip-banner)
+   ========================================================================== */
+
+/* ---------- 1. Pure-CSS Interactive Comparison Toggle (.cmp-deck · THU Seminar) ---------- */
+.cmp-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.cmp-radio,
+.cmp-t1,
+.cmp-t2,
+.cmp-t3,
+.cmp-t4 {
+  display: none;
+}
+.cmp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 36px;
+  background: var(--surface-tint);
+  border: 1px solid #DFD5E6;
+  border-radius: 3px;
+  padding: 5px 10px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.cmp-bar .seg-group {
+  background: #EFE8F3;
+  border-color: #DFD5E6;
+  border-radius: 3px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.cmp-bar-meta {
+  font-family: var(--font-mono);
+  font-size: 12.4px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmp-deck .seg-btn {
+  border-radius: 2px;
+  user-select: none;
+}
+.split .cmp-deck .seg-btn {
+  font-size: 12.8px;
+  padding: 3.5px 8.5px;
+}
+.split .cmp-deck .cmp-bar-meta {
+  font-size: 11.8px;
+}
+
+/* Default / Slate / Teal active tab: high-contrast solid Tsinghua Purple + white text */
+.cmp-t1:checked ~ .cmp-bar .cmp-l1,
+.cmp-t2:checked ~ .cmp-bar .cmp-l2,
+.cmp-t3:checked ~ .cmp-bar .cmp-l3,
+.cmp-t4:checked ~ .cmp-bar .cmp-l4,
+.cmp-t1:checked ~ .cmp-bar .cmp-tab-1,
+.cmp-t2:checked ~ .cmp-bar .cmp-tab-2,
+.cmp-t3:checked ~ .cmp-bar .cmp-tab-3,
+.cmp-t4:checked ~ .cmp-bar .cmp-tab-4 {
+  background: var(--thu-purple);
+  border-color: var(--thu-deep);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(74, 5, 85, 0.22);
+}
+
+/* Active Tsinghua Magenta-Crimson alert tab (.is-warn / .is-crimson) */
+.cmp-t1:checked ~ .cmp-bar .cmp-l1.is-warn,
+.cmp-t2:checked ~ .cmp-bar .cmp-l2.is-warn,
+.cmp-t3:checked ~ .cmp-bar .cmp-l3.is-warn,
+.cmp-t4:checked ~ .cmp-bar .cmp-l4.is-warn,
+.cmp-t1:checked ~ .cmp-bar .cmp-l1.is-crimson,
+.cmp-t2:checked ~ .cmp-bar .cmp-l2.is-crimson,
+.cmp-t3:checked ~ .cmp-bar .cmp-l3.is-crimson,
+.cmp-t4:checked ~ .cmp-bar .cmp-l4.is-crimson,
+.cmp-t1:checked ~ .cmp-bar .cmp-tab-1.is-warn,
+.cmp-t2:checked ~ .cmp-bar .cmp-tab-2.is-warn,
+.cmp-t3:checked ~ .cmp-bar .cmp-tab-3.is-warn,
+.cmp-t4:checked ~ .cmp-bar .cmp-tab-4.is-warn,
+.cmp-t1:checked ~ .cmp-bar .cmp-tab-1.is-crimson,
+.cmp-t2:checked ~ .cmp-bar .cmp-tab-2.is-crimson,
+.cmp-t3:checked ~ .cmp-bar .cmp-tab-3.is-crimson,
+.cmp-t4:checked ~ .cmp-bar .cmp-tab-4.is-crimson {
+  background: var(--crimson);
+  border-color: var(--crimson-ink);
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(142, 21, 45, 0.22);
+}
+
+/* Active Teal tab (.is-teal -> Tsinghua Purple) */
+.cmp-t1:checked ~ .cmp-bar .cmp-l1.is-teal,
+.cmp-t2:checked ~ .cmp-bar .cmp-l2.is-teal,
+.cmp-t3:checked ~ .cmp-bar .cmp-l3.is-teal,
+.cmp-t4:checked ~ .cmp-bar .cmp-l4.is-teal,
+.cmp-t1:checked ~ .cmp-bar .cmp-tab-1.is-teal,
+.cmp-t2:checked ~ .cmp-bar .cmp-tab-2.is-teal,
+.cmp-t3:checked ~ .cmp-bar .cmp-tab-3.is-teal,
+.cmp-t4:checked ~ .cmp-bar .cmp-tab-4.is-teal {
+  background: var(--thu-purple);
+  border-color: var(--thu-deep);
+  color: #FFFFFF;
+}
+
+/* Active Academic Indigo tab (.is-blue) */
+.cmp-t1:checked ~ .cmp-bar .cmp-l1.is-blue,
+.cmp-t2:checked ~ .cmp-bar .cmp-l2.is-blue,
+.cmp-t3:checked ~ .cmp-bar .cmp-l3.is-blue,
+.cmp-t4:checked ~ .cmp-bar .cmp-l4.is-blue,
+.cmp-t1:checked ~ .cmp-bar .cmp-tab-1.is-blue,
+.cmp-t2:checked ~ .cmp-bar .cmp-tab-2.is-blue,
+.cmp-t3:checked ~ .cmp-bar .cmp-tab-3.is-blue,
+.cmp-t4:checked ~ .cmp-bar .cmp-tab-4.is-blue {
+  background: var(--blue);
+  border-color: var(--blue-ink);
+  color: #FFFFFF;
+}
+
+/* Stacked CSS Grid panels: zero layout jump + check.mjs enforces max height across all tabs */
+.cmp-stack,
+.cmp-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.cmp-panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: opacity 0.14s ease;
+}
+.cmp-t1:checked ~ .cmp-stack > .cmp-p1,
+.cmp-t2:checked ~ .cmp-stack > .cmp-p2,
+.cmp-t3:checked ~ .cmp-stack > .cmp-p3,
+.cmp-t4:checked ~ .cmp-stack > .cmp-p4,
+.cmp-t1:checked ~ .cmp-stack > .cmp-panel-1,
+.cmp-t2:checked ~ .cmp-stack > .cmp-panel-2,
+.cmp-t3:checked ~ .cmp-stack > .cmp-panel-3,
+.cmp-t4:checked ~ .cmp-stack > .cmp-panel-4,
+.cmp-t1:checked ~ .cmp-panels > .cmp-p1,
+.cmp-t2:checked ~ .cmp-panels > .cmp-p2,
+.cmp-t3:checked ~ .cmp-panels > .cmp-p3,
+.cmp-t4:checked ~ .cmp-panels > .cmp-p4,
+.cmp-t1:checked ~ .cmp-panels > .cmp-panel-1,
+.cmp-t2:checked ~ .cmp-panels > .cmp-panel-2,
+.cmp-t3:checked ~ .cmp-panels > .cmp-panel-3,
+.cmp-t4:checked ~ .cmp-panels > .cmp-panel-4 {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-panel { transition: none; }
+}
+
+/* ---------- 2. Compact First-Author Background Strip (.author-strip · THU Academic Bar) ---------- */
+.author-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 33px;
+  padding: 5px 12px;
+  background: #F8F4FA;
+  border: 1px solid #DFD5E6;
+  border-left: 4px solid var(--thu-purple);
+  border-radius: 2px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.author-strip.is-agent    { border-left-color: var(--thu-deep); }
+.author-strip.is-arch     { border-left-color: var(--plum); }
+.author-strip.is-infra    { border-left-color: var(--navy); }
+.author-strip.is-cv       { border-left-color: var(--crimson); }
+.author-strip.is-embodied { border-left-color: var(--amber); }
+.author-strip.is-crimson  { border-left-color: var(--crimson); }
+
+.author-strip .as-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+.author-strip .as-name {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--thu-deep);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.author-strip .as-role {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.6px;
+  font-weight: 600;
+  color: var(--teal-ink);
+  background: #FFFFFF;
+  border: 1px solid var(--thu-border);
+  border-radius: 2px;
+  padding: 1px 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.author-strip .as-affil {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.author-strip .as-div {
+  width: 1px;
+  height: 13px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.author-strip .as-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  font-variant-ligatures: none;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.author-strip .as-venue {
+  font-weight: 700;
+  color: var(--ink);
+}
+.author-strip .as-metric {
+  font-weight: 600;
+  color: var(--slate-ink);
+}
+.author-strip .as-id {
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 3.5px;
+  padding: 1px 6px;
+}
+
+/* ---------- 3. Domain, Category (C1–C6) & Year Badges ---------- */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ftag,
+.tag-agent,
+.tag-arch,
+.tag-infra,
+.tag-cv,
+.tag-embodied,
+.tag-c1,
+.tag-c2,
+.tag-c3,
+.tag-c4,
+.tag-c5,
+.tag-c6,
+.tag-2024,
+.tag-2025 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 12.6px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--slate-border);
+  background: var(--slate-bg);
+  color: var(--slate-ink);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Domain badges (Tsinghua Academic Seminar — ZERO green) */
+.tag-agent    { color: #4A0555; background: #F6F0F8; border-color: #D2B8DF; }
+.tag-arch     { color: #5B2C82; background: #F4EEFA; border-color: #D0BCE3; }
+.tag-infra    { color: #1E3A5F; background: #EFF3F9; border-color: #B8C9E0; }
+.tag-cv       { color: #8E152D; background: #FDF2F4; border-color: #EABAC4; }
+.tag-embodied { color: #7A4B0E; background: #FBF6EC; border-color: #E3CBA0; }
+
+/* Category / taxonomy pills (C1–C6, restrained THU VI harmony) */
+.tag-c1 { color: #8E152D; background: #FDF2F4; border-color: #EABAC4; }
+.tag-c2 { color: #8E152D; background: #FDF2F4; border-color: #EABAC4; }
+.tag-c3 { color: #7A4B0E; background: #FBF6EC; border-color: #E3CBA0; }
+.tag-c4 { color: #7A4B0E; background: #FBF6EC; border-color: #E3CBA0; }
+.tag-c5 { color: #52065E; background: #F6F0F8; border-color: #D2B8DF; }
+.tag-c6 { color: #1E3A5F; background: #EFF3F9; border-color: #B8C9E0; }
+
+/* Cohort year pills */
+.tag-2024 { color: #524A5C; background: #F7F5F9; border-color: #D4CEDB; }
+.tag-2025 { color: #4A0555; background: #EDE2F2; border-color: #C7ACD6; }
+
+/* ---------- 4. Academic LaTeX Booktabs Diff Table (.diff-table) & Delta Tokens ---------- */
+.diff-table {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  font-variant-numeric: tabular-nums;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 2px solid var(--thu-deep);
+  border-bottom: 2px solid var(--thu-deep);
+  border-radius: 0;
+}
+.diff-table thead th {
+  font-size: 12.6px;
+  font-weight: 750;
+  color: var(--thu-deep);
+  background: var(--thu-tint);
+  border-bottom: 1.25px solid var(--thu-mid);
+  padding: 6px 8px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.diff-table th.num-col,
+.diff-table td.num-col {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.diff-table tbody th[scope="row"],
+.diff-table tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #EFEAF3;
+  color: var(--ink-secondary);
+  vertical-align: middle;
+  line-height: 1.34;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.diff-table tbody th[scope="row"] {
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+}
+.diff-table tbody tr:last-child th,
+.diff-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.diff-table tbody tr.is-fraud th,
+.diff-table tbody tr.is-fraud td,
+.diff-table tbody tr.is-alert th,
+.diff-table tbody tr.is-alert td {
+  background-color: var(--crimson-bg);
+}
+.diff-table tbody tr.is-warn th,
+.diff-table tbody tr.is-warn td {
+  background-color: var(--amber-bg);
+}
+.diff-table.compact {
+  font-size: 13px;
+}
+.diff-table.compact thead th {
+  padding: 4.5px 6.5px;
+  font-size: 12.2px;
+}
+.diff-table.compact tbody th[scope="row"],
+.diff-table.compact tbody td {
+  padding: 4.5px 6.5px;
+  line-height: 1.3;
+}
+
+.val-claim {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  font-weight: 600;
+  color: var(--slate-ink);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.val-claim.is-struck {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--crimson);
+  text-decoration-thickness: 1.5px;
+}
+.val-real {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  font-weight: 750;
+  color: var(--crimson-ink);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.val-real.is-teal {
+  color: var(--teal-ink);
+}
+.val-delta {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12.2px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--crimson-border);
+  background: var(--crimson-bg);
+  color: var(--crimson-ink);
+  white-space: nowrap;
+  max-width: 100%;
+}
+.val-delta.is-amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-ink); }
+.val-delta.is-blue  { background: var(--blue-bg);  border-color: var(--blue-border);  color: var(--blue-ink); }
+.val-delta.is-teal  { background: var(--teal-bg);  border-color: var(--teal-border);  color: var(--teal-ink); }
+.val-delta.is-slate { background: var(--slate-bg); border-color: var(--slate-border); color: var(--slate-ink); }
+
+/* ---------- 5. Beamer Evidence Block (.evidence-box) & .stat-pair ---------- */
+.evidence-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--crimson);
+  border-radius: 2px;
+  padding: 10px 14px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.evidence-box.is-crimson         { border-left-color: var(--crimson); }
+.evidence-box.is-crimson.is-tint { background: var(--crimson-bg); border-color: var(--crimson-border); border-left-color: var(--crimson); }
+.evidence-box.is-blue            { border-left-color: var(--blue); }
+.evidence-box.is-blue.is-tint    { background: var(--blue-bg); border-color: var(--blue-border); border-left-color: var(--blue); }
+.evidence-box.is-amber           { border-left-color: var(--amber); }
+.evidence-box.is-amber.is-tint   { background: var(--amber-bg); border-color: var(--amber-border); border-left-color: var(--amber); }
+.evidence-box.is-teal            { border-left-color: var(--teal); }
+.evidence-box.is-teal.is-tint    { background: var(--teal-bg); border-color: var(--teal-border); border-left-color: var(--teal); }
+.evidence-box.is-purple          { border-left-color: var(--purple); }
+.evidence-box.is-purple.is-tint  { background: var(--purple-bg); border-color: var(--purple-border); border-left-color: var(--purple); }
+.evidence-box.is-slate           { border-left-color: var(--slate); }
+
+.evidence-box .ev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.evidence-box .ev-body {
+  font-size: 15.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+.evidence-box .ev-body b,
+.evidence-box .ev-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.evidence-box .ev-code {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.evidence-box .ev-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12.6px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+.stat-pair .sp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.stat-pair .sp-label {
+  font-size: 12.6px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+.stat-pair .sp-val {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.stat-pair .sp-val.is-claim { color: var(--slate-ink); }
+.stat-pair .sp-val.is-real  { color: var(--crimson-ink); }
+.stat-pair .sp-val.is-teal  { color: var(--teal-ink); }
+.stat-pair .sp-arrow {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* ---------- 6. Optional Cross-Domain Section Divider (.skip-banner · THU Purple) ---------- */
+.skip-banner {
+  background: var(--surface-tint);
+  border: 1px solid var(--thu-border);
+  border-left: 4px solid var(--thu-purple);
+  border-radius: 2px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+.skip-banner .sb-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.skip-banner .sb-kicker {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--thu-purple);
+}
+.skip-banner .sb-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.28;
+  color: var(--thu-deep);
+  margin: 0;
+}
+.skip-banner .sb-desc {
+  font-size: 14.8px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+.skip-banner .sb-note {
+  flex-shrink: 0;
+  background: var(--thu-tint);
+  border: 1px solid var(--thu-border);
+  border-radius: 2px;
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 12.6px;
+  font-weight: 600;
+  color: var(--thu-deep);
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.skip-banner .sb-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* In-slide smooth anchor jump button (Tsinghua Purple official style) */
+.skip-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--thu-purple);
+  background: #FFFFFF;
+  border: 1.5px solid var(--thu-purple);
+  border-radius: 3px;
+  padding: 7px 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+.skip-jump-btn:hover {
+  background: var(--thu-purple);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(102, 8, 116, 0.22);
+}
+.skip-jump-btn.is-navy {
+  color: var(--navy-ink);
+  background: var(--navy-bg);
+  border-color: var(--navy);
+}
+.skip-jump-btn.is-navy:hover {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+.skip-jump-btn.is-teal {
+  color: var(--thu-purple);
+  background: var(--thu-tint);
+  border-color: var(--thu-purple);
+}
+.skip-jump-btn.is-teal:hover {
+  background: var(--thu-purple);
+  color: #FFFFFF;
+}
+
+/* ---------- Engine Guard #2: Mandatory @media print Mirror (THU Seminar) ---------- */
+/* deck.css defines @media print { .slide, .slide[hidden] { padding: 42px 70px 26px; } }
+   at specificity (0,2,0). Mirror custom slide padding here so PDF pages 2..N never clip. */
+@media print {
+  .slide,
+  .slide[hidden] {
+    padding: 26px 52px 18px;
+    gap: 12px;
+    background: #FFFFFF !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .slide.cover,
+  .slide.cover[hidden] {
+    padding: 52px 68px 24px 82px;
+    gap: 16px;
+    background: #FFFFFF !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .slide::before,
+  .slide::after {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #slide-closing.slide.cover,
+  #slide-closing.slide.cover[hidden],
+  .slide.cover:has(.closing-stage),
+  .slide.cover:has(.closing-stage)[hidden] {
+    padding: 52px 64px 24px;
+  }
+  #slide-closing .slide-footer,
+  .slide:has(.closing-stage) .slide-footer {
+    border-top: 0 !important;
+    justify-content: flex-end !important;
+  }
+  #slide-closing .slide-footer span:first-child,
+  .slide:has(.closing-stage) .slide-footer span:first-child {
+    display: none !important;
+  }
+  /* Comparison toggle PDF rule: emit ONLY the checked panel, zero hidden text leakage */
+  .cmp-stack,
+  .cmp-panels {
+    display: block;
+  }
+  .cmp-panel {
+    display: none !important;
+  }
+  .cmp-t1:checked ~ .cmp-stack > .cmp-p1,
+  .cmp-t2:checked ~ .cmp-stack > .cmp-p2,
+  .cmp-t3:checked ~ .cmp-stack > .cmp-p3,
+  .cmp-t4:checked ~ .cmp-stack > .cmp-p4,
+  .cmp-t1:checked ~ .cmp-stack > .cmp-panel-1,
+  .cmp-t2:checked ~ .cmp-stack > .cmp-panel-2,
+  .cmp-t3:checked ~ .cmp-stack > .cmp-panel-3,
+  .cmp-t4:checked ~ .cmp-stack > .cmp-panel-4,
+  .cmp-t1:checked ~ .cmp-panels > .cmp-p1,
+  .cmp-t2:checked ~ .cmp-panels > .cmp-p2,
+  .cmp-t3:checked ~ .cmp-panels > .cmp-p3,
+  .cmp-t4:checked ~ .cmp-panels > .cmp-p4,
+  .cmp-t1:checked ~ .cmp-panels > .cmp-panel-1,
+  .cmp-t2:checked ~ .cmp-panels > .cmp-panel-2,
+  .cmp-t3:checked ~ .cmp-panels > .cmp-panel-3,
+  .cmp-t4:checked ~ .cmp-panels > .cmp-panel-4 {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}

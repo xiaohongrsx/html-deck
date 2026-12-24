@@ -132,6 +132,11 @@ export async function connect(webSocketDebuggerUrl) {
     socket,
     send,
     once,
+    on(method, handler) {
+      if (!listeners.has(method)) listeners.set(method, new Set());
+      listeners.get(method).add(handler);
+      return () => listeners.get(method)?.delete(handler);
+    },
     evaluate,
     async viewport(width, height, deviceScaleFactor = 1) {
       await send("Emulation.setDeviceMetricsOverride", {width, height, deviceScaleFactor, mobile: false});

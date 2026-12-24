@@ -1,6 +1,6 @@
 {
   "name": "html-deck",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "单文件 HTML 演示引擎：1280×720 定画布、演讲者视图、离线自包含，可导出 PDF / PNG",
   "type": "module",
   "bin": {
