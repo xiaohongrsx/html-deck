@@ -13,7 +13,8 @@ description: 使用 html-deck 制作、修改、自检和导出单文件离线 H
 > **配套参考（按需读取）**：
 > - **Preset A（工科/系统架构/课堂展示）**：[`references/swiss-theme.css`](references/swiss-theme.css)
 > - **Preset B（清华/高校学术组会/论文精读/答辩，纯白底清华紫零绿）**：[`references/tsinghua-seminar-theme.css`](references/tsinghua-seminar-theme.css)、[`references/tsinghua-components.md`](references/tsinghua-components.md)、[`references/plot_style_thu.py`](references/plot_style_thu.py)
-> - **双预设色阶、同源 Matplotlib、Mode A/B 双模绘图法与 8 项引擎避坑手册**：[`references/editorial-craft-and-pitfalls.md`](references/editorial-craft-and-pitfalls.md)
+> - **双预设色阶、同源 Matplotlib、Mode A/B 双模绘图法与 9 项引擎避坑手册**：[`references/editorial-craft-and-pitfalls.md`](references/editorial-craft-and-pitfalls.md)
+> - **实景背景图 / 母版水印 / 校徽与 `.pptx` 模板贴图指南（内置清华二校门+清华学堂素材包）**：[`references/custom-background-and-pptx-theming.md`](references/custom-background-and-pptx-theming.md)（素材位于 [`references/tsinghua-photo/`](references/tsinghua-photo/)）
 > - **扩展全状态 QA + PyMuPDF 隐藏 Tab 防泄露与禁用词审计脚本**：[`references/verify_deck_all_tabs.py`](references/verify_deck_all_tabs.py)
 
 ---
@@ -198,6 +199,12 @@ export const slides = helpers => [
 
 - **禁止连续 ≥ 3 页撞版**：主动轮换版式节奏（通栏图 + 底部收束、64/36 双栏图 + 齐平阶段卡、纯 CSS `.cmp-deck` 多视角对照、Mode B 混合机制图、Booktabs 对比表 + 证据卡、选讲分节横幅等）。
 - **克制留白（Anti AI-Slop）**：严禁 3 层以上圆角框套娃、严禁单页堆砌 6–8 个碎片化仪表盘卡片、严禁无坐标轴刻度的悬浮装饰折线。
+
+### 5.4 实景背景图、母版水印与 `.pptx` 模板复刻贴图法则
+
+当需要给封面/结语贴实景照片背景（如清华二校门）、正文铺母版淡水印（如清华学堂）、页眉右上角贴校徽，或还原用户提供的 `.pptx` 模板母版时：
+- **严禁**在 `theme.css` 写相对 `url("images/...")`（会被离线 CSP `img-src data:` 静默拦截），也**严禁**在 `.slide-content` 内放全屏 `<img class="slide-bg">`（会触发 `check.mjs` 越界与负余量报错）。
+- **标准解法（单份 base64 `:root` 注入）**：在 `slides[0].html` 顶部注入一次 `<style>:root { --bg-cover: url("${image(...)}"); --bg-master: ...; --logo-brand: ...; }</style>`，通过 `.slide`、`header::after`、`.slide-content::after` 渲染，并在 `@media print` 镜像 `.slide[hidden]` / `.slide.cover[hidden]` 的内边距与 `print-color-adjust: exact`。完整 CSS 骨架、内置清华实景素材包（[`references/tsinghua-photo/`](references/tsinghua-photo/)）与 `.pptx` 母版提取规程见 [`references/custom-background-and-pptx-theming.md`](references/custom-background-and-pptx-theming.md)。
 
 ---
 

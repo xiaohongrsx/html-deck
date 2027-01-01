@@ -21,7 +21,8 @@ commandExecutionPolicy: auto
 2. 按场景读取对应主题预设：
    - **清华/高校学术组会、论文精读、文献综述、开题/中期/结题答辩** → `references/tsinghua-seminar-theme.css`、`references/tsinghua-components.md`、`references/plot_style_thu.py`
    - **工科系统架构、课堂展示、产品/开源方案演示** → `references/swiss-theme.css`
-3. 双预设色阶、同源 Matplotlib、双模绘图法与 8 项引擎避坑手册：`references/editorial-craft-and-pitfalls.md`
+3. 双预设色阶、同源 Matplotlib、双模绘图法与 9 项引擎避坑手册：`references/editorial-craft-and-pitfalls.md`
+4. 若任务涉及实景照片封面/封底背景（如清华二校门）、母版淡水印（如清华学堂）、右上角校徽或复刻指定 `.pptx` 模板 → `references/custom-background-and-pptx-theming.md`（内置清华实景素材可直接从 `references/tsinghua-photo/` 复制到 `<目标目录>/images/` 复用）
 
 ### 2. 初始化目录、视觉预设与图像素材
 
@@ -32,6 +33,7 @@ commandExecutionPolicy: auto
 - 严禁删除预设内置的 `@media print` `.slide[hidden]` 与 `.cmp-panel` 打印守卫、`.split { flex: 0 0 auto; }`、`.stack.fill-cards > table { display: table; }` 及 `min-width: 0; max-width: 100%; box-sizing: border-box;` 防横向溢出守卫。
 - **清华预设零绿零青铁律**：使用 `tsinghua-seminar-theme.css` 时，全套 CSS、SVG 与 Matplotlib 图表（直接复用 `references/plot_style_thu.py`）中**严禁出现任何绿色或青色**，画布保持纯白 `#FFFFFF`。
 - 若需嵌入源目录插图或重新生成 Matplotlib 图表，先放入 `<目标目录>/images/`，再通过 `${image("文件名.png")}` 内联引用。
+- 若需贴封面/封底实景背景图、正文母版水印或页眉校徽，一律使用 `slides[0].html` 单份 `<style>:root { --bg-cover: url("${image(...)}"); ... }</style>` 注入并通过 CSS `background-image` / `::after` 挂载（含 `@media print` `.slide[hidden]` 镜像守卫），**严禁**在 `theme.css` 写相对 `url(...)` 或在 `.slide-content` 内插全屏 `<img class="slide-bg">`。
 
 ### 3. 编写高质量 `content.mjs`（超过 15 页拆为 `slides/*.mjs`）
 

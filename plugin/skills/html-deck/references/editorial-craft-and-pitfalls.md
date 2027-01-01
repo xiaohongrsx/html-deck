@@ -1,10 +1,11 @@
 # 双预设视觉系统、图表协同与引擎避坑手册（v0.4.0）
 
-本参考手册沉淀了 `html-deck` 在真实学术报告、清华组会汇报、课堂展示与 PDF 导出中的**双预设视觉体系**、同源 Matplotlib 规范、双模绘图法与 **8 项实战引擎避坑守则**。
+本参考手册沉淀了 `html-deck` 在真实学术报告、清华组会汇报、课堂展示与 PDF 导出中的**双预设视觉体系**、同源 Matplotlib 规范、双模绘图法与 **9 项实战引擎避坑守则**。
 
 配套主题与工具：
 - Preset A（工科/系统工程/课堂展示）：[`swiss-theme.css`](swiss-theme.css)
 - Preset B（清华/高校学术组会/答辩，零绿零青）：[`tsinghua-seminar-theme.css`](tsinghua-seminar-theme.css)、[`tsinghua-components.md`](tsinghua-components.md)、[`plot_style_thu.py`](plot_style_thu.py)
+- 实景背景图、母版水印、校徽与 `.pptx` 模板贴图指南：[`custom-background-and-pptx-theming.md`](custom-background-and-pptx-theming.md)
 - 扩展 QA 与 PDF 隐层文本审计脚本：[`verify_deck_all_tabs.py`](verify_deck_all_tabs.py)
 
 ---
@@ -116,7 +117,7 @@ plt.rcParams.update({
 
 ---
 
-## C. 8 项实战 `html-deck` 引擎避坑与解法
+## C. 9 项实战 `html-deck` 引擎避坑与解法
 
 ### 坑 1：`@media print` `.slide[hidden]` 选择器优先级 `(0,2,0)` 陷阱
 
@@ -159,3 +160,8 @@ plt.rcParams.update({
 ### 坑 8：重命名 `slide.id` 后 `.preview/` 残留幽灵 PNG，以及短 deck `--sync` 索引越界
 
 - **解法**：每次重跑 `--shots` 前先清空 `.preview/*.png`；引擎 `v0.4.0` 已修复 `check --sync` 在 `< 5` 页短 deck 上硬编码跳第 4→5 页导致失败的 bug（现自动适配 `Math.min(3, count - 2)`）。
+
+### 坑 9：直接用 CSS `url(...)` 或 `<img class="slide-bg">` 贴背景图导致 CSP 拦截、`check.mjs` 越界或体积膨胀
+
+- **现象**：在 `theme.css` 写 `background-image: url("images/bg.jpg")` 不会被 `build.mjs` 内联且会被严格 `CSP: img-src data:` 静默拦截；把全屏 `<img class="slide-bg">` 放进 `.slide-content` 会触发 `check.mjs` 全页 `left/right/bottom-overflow` 与负余量报错；逐页内联 `${image(...)}` 则会让单文件体积膨胀 N 倍。
+- **解法**：只在第 1 页 `slides[0].html` 顶部注入**唯一一份** `<style>:root { --bg-cover: url("${image(...)}"); --bg-master: ...; --logo-brand: ...; }</style>`，再由 `theme.css` 挂到 `.slide`、`header::after` 与 `.slide-content::after`，并在 `@media print` 镜像 `.slide[hidden]` / `.slide.cover[hidden]` 的内边距与 `print-color-adjust: exact`。完整清华实景封面/水印骨架、内置素材包（`references/tsinghua-photo/`）与 `.pptx` 母版提取规程见 [`custom-background-and-pptx-theming.md`](custom-background-and-pptx-theming.md)。
